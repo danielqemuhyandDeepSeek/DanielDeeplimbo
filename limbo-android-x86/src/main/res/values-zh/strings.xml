@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <string name="app_name">Limbo Emulator Plus x86</string>
-    <string name="app_short_name">Limbo Plus x86</string>
+    <string name="app_name">Daniel Deeplimbo-k x64</string>
+    <string name="app_short_name">Daniel Deeplimbo-k x64</string>
     <string name="DebianLinux">Debian Linux</string>
     <string name="DebianLinuxDescr">一个活跃的基于 Linux 的开源操作系统，具有桌面 GUI、音频、网络</string>
     <string name="Ubuntu">Ubuntu</string>

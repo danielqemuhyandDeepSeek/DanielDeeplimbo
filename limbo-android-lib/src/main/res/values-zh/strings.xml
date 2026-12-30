@@ -85,7 +85,7 @@
     <string name="display_refresh_rate">屏幕刷新率</string>
     <string name="ui_mode">用户界面模式</string>
     <string name="display">显示</string>
-    <string name="absolutePointerInstructions">确保虚拟机操作系统支持触摸屏设备！\n\\n           在启动机器之前，从 Limbo Plus中选择鼠标= \"usb-tablet\"。</string>
+    <string name="absolutePointerInstructions">确保虚拟机操作系统支持触摸屏设备！\n\\n           在启动机器之前，从 Daniel Deeplimbo-k x64中选择鼠标= \"usb-tablet\"。</string>
     <string name="externalMouseInstructions">将 USB/蓝牙鼠标插入您的 Android 设备。</string>
     <string name="reconnect">重新连接</string>
     <string name="calibrate_mouse">校准（修复）鼠标</string>
@@ -120,7 +120,7 @@
     <string name="externalQMPServerOn">外部QMP服务器：开</string>
     <string name="desktopMode">桌面模式</string>
     <string name="highPriorityWarning">警告！高优先级可能会提高虚拟机速度，但会降低手机速度！</string>
-    <string name="sharedFolderWarning">警告！在基于Limbo6.0.1的Limbo Plus中启用共享文件夹尚未经过测试，这可能会出现很多bug！ \n 此功能不支持暂停虚拟机。 \n如果您遇到崩溃，请禁用此选项。 \n你想继续吗？</string>
+    <string name="sharedFolderWarning">警告！在Daniel Deeplimbo-k x64中启用共享文件夹尚未经过测试，这可能会出现很多bug！ \n 此功能不支持暂停虚拟机。 \n如果您遇到崩溃，请禁用此选项。 \n你想继续吗？</string>
     <string name="advancedTools">高级工具</string>
     <string name="linksInstructions">获取完整的 Qwerty 键盘、ISO 和虚拟磁盘映像的下载管理器、用于网络连接的 SSH/FTP 客户端</string>
     <string name="discardVMState">丢弃虚拟机状态</string>
@@ -132,7 +132,7 @@
     <string name="faq">问答</string>
     <string name="open">打开</string>
     <string name="enableMTTCG">启用MTTCG</string>
-    <string name="enableMTTCGWarning">警告！ 在 Limbo Plus下启用 MTTCG 尚未经过全面测试。 \n您需要拥有多核 CPU 的 Android 设备。 如果您不知道这是什么，请按取消。\n \n如果您遇到应用程序崩溃或冻结，请禁用此选项。 你想继续吗？</string>
+    <string name="enableMTTCGWarning">警告！ 在 Daniel Deeplimbo-k x64下启用 MTTCG 尚未经过全面测试。 \n您需要拥有多核 CPU 的 Android 设备。 如果您不知道这是什么，请按取消。\n \n如果您遇到应用程序崩溃或冻结，请禁用此选项。 你想继续吗？</string>
     <string name="mttcgHelp">MTTCG帮助</string>
     <string name="failToCreateMachineDirError">无法创建内部机器目录</string>
     <string name="externalVNCWarning">VNC 连接未加密，因此不安全。 确保你在受信任的网络上！\n</string>
@@ -326,7 +326,7 @@
     <string name="ClearedKey">按键已清空</string>
     <string name="FitToScreenDisableDesktopMode">在桌面模式下禁用适合屏幕</string>
     <string name="StretchScreenDisabledDesktopMode">在桌面模式下禁用拉伸屏幕</string>
-    <string name="NoVMSelectedRestart">没有虚拟机被选中，重启Limbo Plus！</string>
+    <string name="NoVMSelectedRestart">没有虚拟机被选中，重启Daniel Deeplimbo-k x64！</string>
     <string name="ResizingPleaseWait">调整大小中，请稍候</string>
     <string name="TrackpadEnabled">触控版已启用</string>
     <string name="ExternalMouseEnabled">外接鼠标已启用</string>
@@ -419,9 +419,9 @@
     <string name="ForceSimplifiedChineseSummary">强制简体中文</string>
     <string name="ForceSimplifiedChinese">强制切换语言为简体中文</string>
     <string name="filemanager">文件管理器</string>
-    <string name="limboservice">Limbo Plus 服务</string>
+    <string name="limboservice">Daniel Deeplimbo-k x64 服务</string>
     <string name="Downloads">下载</string>
-    <string name="DownloadsText">你可以从多个渠道下载Limbo Emulator Plus的最新版本。</string>
+    <string name="DownloadsText">你可以从多个渠道下载Daniel Deeplimbo-k x64的最新版本。</string>
     <string name="lanzou">蓝奏云</string>
     <string name="Download">下载</string>
     <string name="HostfwdExample">tcp:主机端口1:虚拟机端口1,udp:主机端口2:虚拟机端口2,...</string>
@@ -434,7 +434,7 @@
     <string name="ms80">80 毫秒</string>
     <string name="ms90">90 毫秒</string>
     <string name="ms100">100 毫秒</string>
-    <string name="ExportWarn">警告：从Limbo Emulator Plus导出的配置可能无法导入原版或其它版本的Limbo，甚至可能无法跨Plus版本导入！</string>
+    <string name="ExportWarn">警告：从Daniel Deeplimbo-k x64导出的配置可能无法导入原版或其它版本的Daniel Deeplimbo-k x64，甚至可能无法跨Plus版本导入！</string>
     <string name="select">选择</string>
     <string name="lanzoupwd">密码：5kat</string>
     <string name="VideoRAM">显存（MB）</string>

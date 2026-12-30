@@ -2,7 +2,7 @@
 <resources>
 
     <string name="app_name" translatable="false">Daniel Deeplimbo-k x64</string>
-    <string name="app_short_name" translatable="false">Limbo Plus</string>
+    <string name="app_short_name" translatable="false">Daniel Deeplimbo-k x64</string>
     <string name="address_caption">Address</string>
     <string name="alt_check" translatable="false">Alt</string>
     <string name="arrow_down">Down Arrow</string>
@@ -104,7 +104,7 @@
     <string name="ui_mode">UI Mode</string>
     <string name="display">Display</string>
     <string name="absolutePointerInstructions">Make sure the guest os supports touch screen devices!\n\n \
-        Choose Mouse = \"usb-tablet\" from Limbo Plus before you boot the machine.</string>
+        Choose Mouse = \"usb-tablet\" from Daniel Deeplimbo-k x64 before you boot the machine.</string>
     <string name="externalMouseInstructions">Plug in your USB/Bluetooth Mouse in your Android device.</string>
     <string name="reconnect">Reconnect</string>
     <string name="calibrate_mouse">Calibrate (Fix) Mouse</string>
@@ -140,7 +140,7 @@
     <string name="externalQMPServerOn">External QMP Server: On</string>
     <string name="desktopMode">Desktop Mode</string>
     <string name="highPriorityWarning">Warning! High Priority might increase emulation speed but will slow your phone down!"</string>
-    <string name="sharedFolderWarning">Warning! Enabling Shared folder is buggy under Limbo Plus.\nIf you use Storage Cleaning apps exclude this folder. \nMake sure you keep a backup of your files. Pausing the Virtual Machine is not supported with this feature. \nIf you experience crashes disable this option. \nDo you want to continue?</string>
+    <string name="sharedFolderWarning">Warning! Enabling Shared folder is buggy under Daniel Deeplimbo-k x64.\nIf you use Storage Cleaning apps exclude this folder. \nMake sure you keep a backup of your files. Pausing the Virtual Machine is not supported with this feature. \nIf you experience crashes disable this option. \nDo you want to continue?</string>
     <string name="advancedTools">Advanced Tools</string>
     <string name="advanced">Advanced</string>
     <string name="cpucores">CPU Cores:</string>
@@ -159,7 +159,7 @@
     <string name="fixes">Fixes</string>
     <string name="updates">Updates</string>
     <string name="enableMTTCG">Enable MTTCG</string>
-    <string name="enableMTTCGWarning">Warning! Enabling MTTCG under Limbo Plus is not fully tested. \nYou need to have an Android Devices with multi core CPU. If you don\'t know what this is press Cancel.\n\nIf you experience app crashing or freezing disable this option. Do you want to continue?</string>
+    <string name="enableMTTCGWarning">Warning! Enabling MTTCG under Daniel Deeplimbo-k x64 is not fully tested. \nYou need to have an Android Devices with multi core CPU. If you don\'t know what this is press Cancel.\n\nIf you experience app crashing or freezing disable this option. Do you want to continue?</string>
     <string name="mttcgHelp">MTTCG Help</string>
     <string name="failToCreateMachineDirError">Could not create internal machine directory</string>
     <string name="externalVNCWarning">VNC connections are Unencrypted therefore NOT secure. Make sure you\'re on a trusted network!\n</string>
@@ -300,7 +300,7 @@
     <string name="screen">Screen</string>
     <string name="FitToScreenDisableDesktopMode">Fit to Screen Disabled under Desktop Mode</string>
     <string name="StretchScreenDisabledDesktopMode">Stretch Screen Disabled under Desktop Mode</string>
-    <string name="NoVMSelectedRestart">No VM selected, restart Limbo Plus!</string>
+    <string name="NoVMSelectedRestart">No VM selected, restart Daniel Deeplimbo-k x64!</string>
     <string name="ResizingPleaseWait">Resizing, Please Wait</string>
     <string name="TrackpadEnabled">Trackpad Enabled</string>
     <string name="ExternalMouseEnabled">External Mouse Enabled</string>
@@ -427,9 +427,9 @@
     <string name="ForceSimplifiedChineseSummary">Force Simplified Chinese</string>
     <string name="ForceSimplifiedChinese">Forcibly switch the display language to Simplified Chinese</string>
     <string name="filemanager">File Manager</string>
-    <string name="limboservice">Limbo Plus Service</string>
+    <string name="limboservice">Daniel Deeplimbo-k x64 Service</string>
     <string name="Downloads">Downloads</string>
-    <string name="DownloadsText">You can download the latest version of Limbo Emulator Plus from multiple sources.</string>
+    <string name="DownloadsText">You can download the latest version of Daniel Deeplimbo-k x64 from multiple sources.</string>
     <string name="lanzou">Lanzou</string>
     <string name="Telegram" translatable="false">Telegram</string>
     <string name="Yukaidi" translatable="false">Yukaidi</string>
@@ -444,7 +444,7 @@
     <string name="ms80">80 ms</string>
     <string name="ms90">90 ms</string>
     <string name="ms100">100 ms</string>
-    <string name="ExportWarn">Warning: Configurations exported from Limbo Emulator Plus may not be imported into the original or other versions of Limbo Emulator, or even different versions of Limbo Emulator Plus!</string>
+    <string name="ExportWarn">Warning: Configurations exported from Daniel Deeplimbo-k x64 may not be imported into the original or other versions of Daniel Deeplimbo-k x64, or even different versions of Daniel Deeplimbo-k x64!</string>
     <string name="select">Select</string>
     <string name="lanzoupwd">Password: 5kat</string>
     <string name="VideoRAM">Video Memory (MB)</string>
