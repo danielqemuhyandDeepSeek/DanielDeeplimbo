@@ -548,7 +548,8 @@ private String getQemuLibrary() {
     private void addDanceDeepDfs1(ArrayList<String> paramsList) {
         String gpu = getMachine().getGpu();
         StringBuilder device = new StringBuilder("virtio-gpu-pci");
-        device.append(",vgamem_mb=").append(getMachine().getVideoMemory());
+        // QEMU 5.1.0 不支持 vgamem_mb 属性（该属性是 QEMU 6.x 才引入的），
+        // virgl 模式下显存由宿主 GPU 动态管理（max_hostmem 默认 256MiB），无需手动设置。
         if (ArchDefinitions.GPU_DANCE_GUITAR1.equals(gpu)
                 || ArchDefinitions.GPU_DANCE_GUITAR1_K.equals(gpu)) {
             device.append(",virgl=on");
