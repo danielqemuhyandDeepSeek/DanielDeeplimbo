@@ -1,0 +1,160 @@
+diff -ruN a/meson.build b/meson.build
+--- a/meson.build	2020-02-12 14:29:08.000000000 +0800
++++ b/meson.build	2026-12-31 21:35:03.637389000 +0800
+@@ -126,8 +126,8 @@
+ 
+ if with_egl
+    if cc.has_header('epoxy/egl.h', dependencies: epoxy_dep) and epoxy_dep.get_pkgconfig_variable('epoxy_has_egl') == '1'
+-      gbm_dep = dependency('gbm', version: '>= ' + _gbm_ver, required: require_egl)
+-      have_egl = gbm_dep.found()
++      # Android: EGL is provided by the platform (surfaceless), no gbm needed.
++      have_egl = true
+       conf_data.set('HAVE_EPOXY_EGL_H', 1)
+    else
+       assert(not require_egl,
+diff -ruN a/src/meson.build b/src/meson.build
+--- a/src/meson.build	2020-02-12 14:29:08.000000000 +0800
++++ b/src/meson.build	2026-12-31 21:34:56.897389000 +0800
+@@ -53,7 +53,7 @@
+ 
+ 
+ virgl_egl_sources = [
+-   'virgl_gbm.c',
++   'virgl_gbm_stub.c',
+    'virgl_gbm.h',
+    'virgl_egl_context.c',
+    'virgl_egl.h',
+@@ -74,7 +74,7 @@
+ 
+ if have_egl
+    virgl_sources += virgl_egl_sources
+-   virgl_depends += [gbm_dep]
++   # Android: gbm is unavailable, the EGL surfaceless backend needs no gbm dep.
+ endif
+ 
+ if have_glx
+diff -ruN a/src/virgl_gbm.h b/src/virgl_gbm.h
+--- a/src/virgl_gbm.h	2020-02-12 14:29:08.000000000 +0800
++++ b/src/virgl_gbm.h	2026-12-31 21:34:40.031389000 +0800
+@@ -25,7 +25,15 @@
+ #ifndef VIRGL_GBM_H
+ #define VIRGL_GBM_H
+ 
+-#include <gbm.h>
++/*
++ * Android adaptation: the gbm headers come from mesa and are not available in
++ * the NDK. The EGL surfaceless backend never dereferences a real gbm_device or
++ * gbm_bo, so forward-declaring them as opaque types is enough. The actual gbm
++ * functions are provided as stubs (see virgl_gbm_stub.c).
++ */
++struct gbm_device;
++struct gbm_bo;
++
+ #include "vrend_iov.h"
+ #include "virglrenderer.h"
+ 
+diff -ruN a/src/virgl_gbm_stub.c b/src/virgl_gbm_stub.c
+--- a/src/virgl_gbm_stub.c	1970-01-01 08:00:00.000000000 +0800
++++ b/src/virgl_gbm_stub.c	2026-12-31 21:34:48.544389000 +0800
+@@ -0,0 +1,101 @@
++/*
++ * virgl_gbm_stub.c - Android gbm stub for virglrenderer
++ *
++ * The Android NDK does not ship gbm (that library is part of mesa's Linux
++ * graphics stack). On Android, virglrenderer runs against EGL with a
++ * surfaceless context, which never needs a real gbm device or buffer object.
++ *
++ * Every gbm entry point therefore returns "unavailable", so that
++ * virgl_gbm_init() returns NULL and the renderer falls back to the
++ * surfaceless EGL path (see virgl_egl_context.c: "else if (!gbm)").
++ */
++#include <stdint.h>
++#include <stdbool.h>
++#include <sys/uio.h>
++
++#include "virgl_gbm.h"
++#include "vrend_renderer.h"
++#include "virglrenderer.h"
++
++struct virgl_gbm *virgl_gbm_init(int fd)
++{
++   (void)fd;
++   return NULL; /* no gbm on Android -> force surfaceless EGL */
++}
++
++void virgl_gbm_fini(struct virgl_gbm *gbm)
++{
++   (void)gbm;
++}
++
++int virgl_gbm_convert_format(uint32_t *virgl_format, uint32_t *gbm_format)
++{
++   (void)virgl_format;
++   (void)gbm_format;
++   return -1;
++}
++
++int virgl_gbm_transfer(struct gbm_bo *bo, uint32_t direction, struct iovec *iovecs,
++                       uint32_t num_iovecs, const struct vrend_transfer_info *info)
++{
++   (void)bo;
++   (void)direction;
++   (void)iovecs;
++   (void)num_iovecs;
++   (void)info;
++   return -1;
++}
++
++uint32_t virgl_gbm_convert_flags(uint32_t virgl_bind_flags)
++{
++   (void)virgl_bind_flags;
++   return 0;
++}
++
++int virgl_gbm_export_fd(struct gbm_device *gbm, uint32_t handle, int32_t *out_fd)
++{
++   (void)gbm;
++   (void)handle;
++   (void)out_fd;
++   return -1;
++}
++
++int virgl_gbm_export_query(struct gbm_bo *bo, struct virgl_renderer_export_query *query)
++{
++   (void)bo;
++   (void)query;
++   return -1;
++}
++
++int virgl_gbm_get_plane_width(struct gbm_bo *bo, int plane)
++{
++   (void)bo;
++   (void)plane;
++   return 0;
++}
++
++int virgl_gbm_get_plane_height(struct gbm_bo *bo, int plane)
++{
++   (void)bo;
++   (void)plane;
++   return 0;
++}
++
++int virgl_gbm_get_plane_bytes_per_pixel(struct gbm_bo *bo, int plane)
++{
++   (void)bo;
++   (void)plane;
++   return 0;
++}
++
++bool virgl_gbm_external_allocation_preferred(uint32_t flags)
++{
++   (void)flags;
++   return false;
++}
++
++bool virgl_gbm_gpu_import_required(uint32_t flags)
++{
++   (void)flags;
++   return true;
++}

@@ -1,0 +1,9 @@
+prefix=/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-abb201d77000/android-ndk-r23b/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr
+libdir=${prefix}/lib/aarch64-linux-android/24
+includedir=${prefix}/include
+
+Name: egl
+Description: Android EGL (NDK sysroot)
+Version: 1.5
+Libs: -L${libdir} -lEGL
+Cflags: -I${includedir}

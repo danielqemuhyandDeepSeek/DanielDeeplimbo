@@ -2,6 +2,11 @@
 QEMU_TARGET_LIST = $(BUILD_GUEST)
 QEMU_CONFIG_DIR=$(LIMBO_JNI_ROOT)/android-config
 
+# VirGL (独立显卡 .so) 集成：预编译的 libdrm/libepoxy/libvirglrenderer
+# 由 scripts/build-virgl-deps.sh 交叉编译产出，放在 virgl/prebuilt/$(APP_ABI)/
+VIRGL_PREBUILT_DIR = $(LIMBO_JNI_ROOT)/virgl/prebuilt/$(APP_ABI)
+VIRGL_PKGCONFIG_DIR = $(VIRGL_PREBUILT_DIR)/lib/pkgconfig
+
 
 ifeq ($(USE_QEMU_VERSION),2.9.1)
 include $(QEMU_CONFIG_DIR)/android-qemu-config-2.9.1.mak
@@ -114,6 +119,8 @@ MISC += --disable-rbd --disable-xfsctl  --disable-lzo  --disable-snappy
 MISC += --disable-seccomp --disable-bzip2 --disable-glusterfs 
 MISC += --disable-vte
 MISC += --disable-opengl
+# VirGL: 独立显卡 3D 加速（virtio-gpu virgl=on），依赖预编译的 libvirglrenderer
+MISC += --enable-virglrenderer
 MISC += --disable-blobs
 MISC += --disable-werror
 MISC += --disable-gnutls
@@ -203,6 +210,8 @@ config:
 	echo NDK PLATFORM: $(NDK_PLATFORM) 
 	echo USR INCLUDE: $(NDK_INCLUDE)
 	cd ./qemu	; \
+	PKG_CONFIG=/usr/bin/pkg-config \
+	PKG_CONFIG_LIBDIR=$(VIRGL_PKGCONFIG_DIR) \
 	./configure \
 	--cc=$(CC) \
 	--target-list=$(QEMU_TARGET_LIST) \

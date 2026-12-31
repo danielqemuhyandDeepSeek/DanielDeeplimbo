@@ -1,0 +1,9 @@
+prefix=/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-abb201d77000/android-ndk-r23b/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr
+libdir=${prefix}/lib/aarch64-linux-android/24
+includedir=${prefix}/include
+
+Name: gl
+Description: Android OpenGL ES (GLESv2, NDK sysroot)
+Version: 3.2
+Libs: -L${libdir} -lGLESv2
+Cflags: -I${includedir}

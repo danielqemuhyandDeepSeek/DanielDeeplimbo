@@ -13,6 +13,8 @@ glibs=-lglib-2.0
 musllib=-lcompat-musl
 pixmanlib=-lpixman-1
 compatlib=-lcompat-limbo
+# VirGL 独立显卡：libvirglrenderer 及其依赖 libepoxy/libdrm
+virgllibs=-lvirglrenderer -lepoxy -ldrm
 fdtlib=../../qemu/dtc/libfdt/libfdt.a
 
 
@@ -101,6 +103,7 @@ $(QEMU_PROG): $(all-obj-y) $(COMMON_LDADDS) qemu-static
 	$(glibs) \
 	$(musllib) \
 	$(pixmanlib) \
+	-L$(VIRGL_PREBUILT_DIR)/lib $(virgllibs) \
 	$(sdllibs) \
 	$(sdlaudiolibs) \
 	$(pnglib) \

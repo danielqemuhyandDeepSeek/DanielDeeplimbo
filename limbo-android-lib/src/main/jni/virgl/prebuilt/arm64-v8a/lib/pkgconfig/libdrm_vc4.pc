@@ -1,0 +1,8 @@
+prefix=/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-abb201d77000/LimboEmulatorPlus/limbo-android-lib/src/main/jni/virgl/prebuilt/arm64-v8a
+includedir=${prefix}/include
+
+Name: libdrm_vc4
+Description: Userspace interface to vc4 kernel DRM services
+Version: 2.4.107
+Requires.private: libdrm
+Cflags: -I${includedir}

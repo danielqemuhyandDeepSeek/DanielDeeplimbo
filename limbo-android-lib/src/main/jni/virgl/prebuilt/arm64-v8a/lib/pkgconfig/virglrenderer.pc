@@ -1,0 +1,10 @@
+prefix=/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-abb201d77000/LimboEmulatorPlus/limbo-android-lib/src/main/jni/virgl/prebuilt/arm64-v8a
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: virglrenderer
+Description: virgl GL renderer
+Version: 0.8.2
+Cflags: -I${includedir} -I${includedir}/virgl
+Libs: -L${libdir} -lvirglrenderer
