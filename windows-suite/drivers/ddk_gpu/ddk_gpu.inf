@@ -1,0 +1,37 @@
+;
+; ddk_gpu.inf
+; ------------------------------------------------------------------
+; Daniel Deeplimbo-k x64 — "Dance deep dfs1" GPU 软件驱动安装信息文件
+;
+; 用法（二选一）：
+;   1. 右键本文件 -> 安装
+;   2. 命令行：rundll32 setupapi,InstallHinfSection DefaultInstall 132 ddk_gpu.inf
+; 注意：安装前需开启测试模式（install.bat 会自动处理）：
+;       bcdedit /set testsigning on
+; ------------------------------------------------------------------
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = "Daniel Deeplimbo-k x64"
+DriverVer   = 12/31/2026,1.0.9.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+; ---- 默认安装：注册内核驱动服务 ----
+[DefaultInstall]
+AddService = DDKGpu,0x00000002,DDKGpu_Service
+
+[DDKGpu_Service]
+DisplayName   = "Dance deep dfs1 GPU Driver"
+Description   = "Daniel Deeplimbo-k x64 GPU software driver (dfs1 / Guitar1)"
+ServiceType   = 1       ; SERVICE_KERNEL_DRIVER
+StartType     = 1       ; SERVICE_SYSTEM_START（系统启动时自加载）
+ErrorControl  = 1       ; SERVICE_ERROR_NORMAL
+ServiceBinary = %12%\ddk_gpu.sys
+
+; ---- 卸载 ----
+[DefaultUninstall]
+DelService = DDKGpu,0x00000200

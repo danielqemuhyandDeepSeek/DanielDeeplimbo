@@ -1,0 +1,32 @@
+#pragma code_page(65001)
+
+#include <windows.h>
+
+#define IDD_MAIN            100
+#define IDC_CPU_STATUS      201
+#define IDC_NET_STATUS      202
+#define IDC_OPT_EDIT        203
+#define IDC_BTN_CPU_INSTALL 210
+#define IDC_BTN_NET_INSTALL 211
+#define IDC_BTN_APPLY       212
+#define IDC_BTN_CLOSE       213
+
+IDD_MAIN DIALOGEX 0, 0, 330, 180
+STYLE DS_SETFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU
+CAPTION "优化管理工具 - Daniel Deeplimbo-k x64"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x1
+BEGIN
+    LTEXT      "CPU 驱动 (Dance deep R1-680 / R1-778G)", IDC_STATIC, 12, 12, 200, 12
+    LTEXT      "未安装", IDC_CPU_STATUS, 220, 12, 98, 12, SS_RIGHT
+    LTEXT      "网卡驱动 (dsi r1 · 网速优化)", IDC_STATIC, 12, 34, 200, 12
+    LTEXT      "未安装", IDC_NET_STATUS, 220, 34, 98, 12, SS_RIGHT
+
+    LTEXT      "优化等级 (0-100):", IDC_STATIC, 12, 66, 100, 12
+    EDITTEXT   IDC_OPT_EDIT, 116, 64, 60, 16, ES_NUMBER | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON "应用优化", IDC_BTN_APPLY, 186, 62, 60, 20
+
+    PUSHBUTTON "安装 CPU 驱动包", IDC_BTN_CPU_INSTALL, 12, 96, 140, 28
+    PUSHBUTTON "安装网络驱动包", IDC_BTN_NET_INSTALL, 162, 96, 140, 28
+
+    PUSHBUTTON "关闭", IDC_BTN_CLOSE, 12, 140, 70, 26
+END

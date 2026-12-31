@@ -1,0 +1,30 @@
+#pragma code_page(65001)
+
+#include <windows.h>
+
+#define IDD_MAIN         100
+#define IDC_SVC_COMBO    101
+#define IDC_SVC_STATUS   102
+#define IDC_SVC_DETAIL   103
+#define IDC_BTN_INSTALL  110
+#define IDC_BTN_UNINST   111
+#define IDC_BTN_START    112
+#define IDC_BTN_STOP     113
+#define IDC_BTN_REFRESH  114
+#define IDC_BTN_CLOSE    115
+
+IDD_MAIN DIALOGEX 0, 0, 320, 160
+STYLE DS_SETFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU
+CAPTION "驱动管理工具 - Daniel Deeplimbo-k x64"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x1
+BEGIN
+    COMBOBOX   IDC_SVC_COMBO,  10, 10, 300, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT      "状态：未安装", IDC_SVC_STATUS,  12, 40, 296, 12
+    LTEXT      "",              IDC_SVC_DETAIL,  12, 56, 296, 14
+    PUSHBUTTON "安装", IDC_BTN_INSTALL, 12,  82, 66, 24
+    PUSHBUTTON "卸载", IDC_BTN_UNINST,  88,  82, 66, 24
+    PUSHBUTTON "启动", IDC_BTN_START,  164,  82, 66, 24
+    PUSHBUTTON "停止", IDC_BTN_STOP,   240,  82, 66, 24
+    PUSHBUTTON "刷新", IDC_BTN_REFRESH, 12, 118, 66, 24
+    PUSHBUTTON "关闭", IDC_BTN_CLOSE,   88, 118, 66, 24
+END
