@@ -59,6 +59,11 @@ class VMExecutor extends MachineExecutor {
     private static final String fdaDeviceName = "floppy0";
     private static final String fdbDeviceName = "floppy1";
     private static final String sdDeviceName = "sd0";
+
+    // Valid QEMU -drive cache modes (anything else is filtered out of the command line).
+    private static final java.util.Set<String> CACHE_MODES = new java.util.HashSet<>(
+            java.util.Arrays.asList("none", "writethrough", "writeback", "directsync", "unsafe"));
+
     private static int vm_width;
     private static int vm_height;
     //TODO: make this a proper singleton but the views should not be able to access it
@@ -363,20 +368,23 @@ private String getQemuLibrary() {
 
     /**
      * Maps the custom CPU group names (Daniel Deeplimbo-k x64) to real QEMU cpu models.
-     * "max" enables the widest instruction-set coverage that TCG can emulate, which matches
-     * the "指令集大幅优化" requirement. QEMU's TCG does not emulate a real clock frequency,
-     * so the 1.2 GHz figure of the R1-778G group is a product label only.
+     * We base them on "max" (widest TCG-emulatable instruction set) but strip the heavy
+     * AVX-512 family: it is translated very slowly by TCG, is essentially unused by everyday
+     * software, and is NOT required by Windows 11. The Win11-required features (SSE4.2,
+     * POPCNT, CMPXCHG16b, LAHF/SAHF, NX, PAE) are all still present in "max".
+     * QEMU's TCG does not emulate a real clock frequency, so the 1.2 GHz figure of the
+     * R1-778G group is a product label only.
      */
     private String resolveCpu(String cpu) {
         if (cpu == null)
             return cpu;
         if (ArchDefinitions.CPU_DANCE_R1_680.equals(cpu)) {
-            // 64-bit, maximized instruction set (Snapdragon 680 brand)
-            return "max";
+            // 64-bit (Snapdragon 680 brand), trimmed AVX-512 for faster TCG translation
+            return "max,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
         }
         if (ArchDefinitions.CPU_DANCE_R1_778G.equals(cpu)) {
-            // 64-bit, maximized instruction set, higher clock tier (Snapdragon 778G brand)
-            return "max";
+            // 64-bit, higher clock tier (Snapdragon 778G brand), trimmed AVX-512
+            return "max,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
         }
         return cpu;
     }
@@ -631,6 +639,13 @@ private String getQemuLibrary() {
     }
 
     public void addDrives(ArrayList<String> paramsList) {
+        // Dedicated IO thread: virtio-blk disks get their own event loop thread, which
+        // noticeably improves disk throughput vs. running on the main vCPU thread. The
+        // object must be declared before the virtio-blk-pci devices that reference it.
+        if (usesVirtioDrive()) {
+            paramsList.add("-object");
+            paramsList.add("iothread,id=iothread0");
+        }
         addHardDisk(paramsList, getDriveFilePath(getMachine().getHdaImagePath()),
                 0, getMachine().getHdaInterface());
         addHardDisk(paramsList, getDriveFilePath(getMachine().getHdbImagePath()),
@@ -660,6 +675,21 @@ private String getQemuLibrary() {
                         break;
                 }
                 paramsList.add(imagePath);
+            } else if ("virtio".equals(hdInterface)) {
+                // virtio-blk on a dedicated IO thread (iothread0) for better disk throughput.
+                // if=none + explicit -device is required to bind the drive to the iothread.
+                String id = "drive" + index;
+                paramsList.add("-drive");
+                String param = "id=" + id + ",if=none,media=disk";
+                if (!imagePath.equals("")) {
+                    param += ",file=" + imagePath;
+                }
+                String cacheParam = getDiskCacheParam();
+                if (cacheParam != null)
+                    param += cacheParam;
+                paramsList.add(param);
+                paramsList.add("-device");
+                paramsList.add("virtio-blk-pci,drive=" + id + ",iothread=iothread0");
             } else {
                 paramsList.add("-drive");
                 String param = "index=" + index;
@@ -669,12 +699,35 @@ private String getQemuLibrary() {
                 if (!imagePath.equals("")) {
                     param += ",file=" + imagePath;
                 }
-                String cache = LimboSettingsManager.getDiskCache(LimboApplication.getInstance());
-                if(cache != null && !cache.equals("default"))
-                    param += ",cache=" + cache;
+                String cacheParam = getDiskCacheParam();
+                if (cacheParam != null)
+                    param += cacheParam;
                 paramsList.add(param);
             }
         }
+    }
+
+    /**
+     * Returns ",cache=<value>" only when the user picked a real QEMU cache mode.
+     * A whitelist avoids leaking the UI default label ("default"/"Default"/"默认")
+     * into the QEMU command line as an invalid cache option.
+     */
+    private String getDiskCacheParam() {
+        String cache = LimboSettingsManager.getDiskCache(LimboApplication.getInstance());
+        if (cache != null && CACHE_MODES.contains(cache))
+            return ",cache=" + cache;
+        return null;
+    }
+
+    private boolean usesVirtioDrive() {
+        return ("virtio".equals(getMachine().getHdaInterface()) && hasImage(getMachine().getHdaImagePath()))
+                || ("virtio".equals(getMachine().getHdbInterface()) && hasImage(getMachine().getHdbImagePath()))
+                || ("virtio".equals(getMachine().getHdcInterface()) && hasImage(getMachine().getHdcImagePath()))
+                || ("virtio".equals(getMachine().getHddInterface()) && hasImage(getMachine().getHddImagePath()));
+    }
+
+    private boolean hasImage(String path) {
+        return path != null && !path.trim().equals("");
     }
 
     public void addSharedFolder(ArrayList<String> paramsList, String sharedFolderPath) {
