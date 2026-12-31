@@ -2,3 +2,7 @@ glib_cv_stack_grows=no
 glib_cv_uscore=no
 ac_cv_func_posix_getpwuid_r=no
 ac_cv_func_posix_getgrgid_r=no
+ac_cv_header_libintl_h=yes
+gt_cv_func_ngettext_libc=yes
+gt_cv_func_dgettext_libc=yes
+ac_cv_func_bind_textdomain_codeset=yes

@@ -88,7 +88,7 @@ ifneq ($(NDK_TOOLCHAIN_VERSION),clang)
 endif
 
 ifeq ($(NDK_TOOLCHAIN_VERSION),clang)
-    NDK_SYSROOT_INC=-I$(NDK_ROOT)/sysroot/usr/include
+    NDK_SYSROOT_INC=-I$(TOOLCHAIN_CLANG_DIR)/sysroot/usr/include
     ##### CLANG binaries
     CC=$(TOOLCHAIN_CLANG_PREFIX)/clang
     #CXX=$(TOOLCHAIN_CLANG_PREFIX)/clang++
@@ -122,7 +122,7 @@ endif
 
 SYS_ROOT = --sysroot=$(SYSROOT)
 
-NDK_INCLUDE = $(NDK_ROOT)/$(NDK_PLATFORM)/arch-$(TARGET_ARCH)/usr/include
+NDK_INCLUDE = $(TOOLCHAIN_CLANG_DIR)/sysroot/usr/include
 
 # INCLUDE_FIXED contains overrides for include files found under the toolchain's /usr/include.
 # Currently we don't use, left here as a placeholder.

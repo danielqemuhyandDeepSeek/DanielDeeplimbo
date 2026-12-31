@@ -6,7 +6,7 @@
 #NDK_ROOT = /home/dev/tools/ndk/android-ndk-r14b
 #USE_GCC?=true
 # Or use r23 with clang 
-NDK_ROOT ?= /home/dev/tools/ndk/android-ndk-r23b
+NDK_ROOT ?= /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-abb201d77000/android-ndk-r23b
 USE_GCC?=false
 
 ### the ndk api should be the same as the minSdkVersion in your AndroidManifest.xml 
@@ -35,7 +35,7 @@ NDK_ENV ?= linux-x86_64
 #NDK_ENV ?= darwin-x86
 
 # Build threads (make -j ?) makes building faster
-BUILD_THREADS ?= 3
+BUILD_THREADS ?= 5
 
 ############## QEMU Host and Guest
 

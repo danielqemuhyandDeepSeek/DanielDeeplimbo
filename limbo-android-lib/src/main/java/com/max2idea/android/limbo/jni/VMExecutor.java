@@ -367,24 +367,26 @@ private String getQemuLibrary() {
     }
 
     /**
-     * Maps the custom CPU group names (Daniel Deeplimbo-k x64) to real QEMU cpu models.
-     * We base them on "max" (widest TCG-emulatable instruction set) but strip the heavy
-     * AVX-512 family: it is translated very slowly by TCG, is essentially unused by everyday
-     * software, and is NOT required by Windows 11. The Win11-required features (SSE4.2,
-     * POPCNT, CMPXCHG16b, LAHF/SAHF, NX, PAE) are all still present in "max".
-     * QEMU's TCG does not emulate a real clock frequency, so the 1.2 GHz figure of the
-     * R1-778G group is a product label only.
+     * Maps the custom CPU group names (Daniel Deeplimbo-k x64) to the custom QEMU cpu
+     * models we registered in target/i386/cpu.c ("dance-r1-680" / "dance-r1-778g").
+     * Both inherit the full "max" instruction set but expose our brand name as the
+     * CPUID model-id, so Windows shows "Dance deep R1-680 @ 1.20GHz" etc. We also strip
+     * the heavy AVX-512 family: it is translated very slowly by TCG, is essentially
+     * unused by everyday software, and is NOT required by Windows 11 (which needs
+     * SSE4.2 / POPCNT / CMPXCHG16b / LAHF/SAHF / NX / PAE, all still present).
+     * QEMU's TCG does not emulate a real clock frequency, so the 1.2 GHz figure is a
+     * product label only.
      */
     private String resolveCpu(String cpu) {
         if (cpu == null)
             return cpu;
         if (ArchDefinitions.CPU_DANCE_R1_680.equals(cpu)) {
             // 64-bit (Snapdragon 680 brand), trimmed AVX-512 for faster TCG translation
-            return "max,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
+            return "dance-r1-680,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
         }
         if (ArchDefinitions.CPU_DANCE_R1_778G.equals(cpu)) {
             // 64-bit, higher clock tier (Snapdragon 778G brand), trimmed AVX-512
-            return "max,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
+            return "dance-r1-778g,-avx512f,-avx512dq,-avx512cd,-avx512bw,-avx512vl,-avx512vnni,-avx512vbmi,-avx512ifma,-avx512bitalg,-avx512vbmi2,-avx512-vpopcntdq";
         }
         return cpu;
     }

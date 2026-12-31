@@ -11,7 +11,7 @@ ifeq ($(NDK_TOOLCHAIN_VERSION),clang)
     ARCH_CFLAGS += $(ARCH_CLANG_FLAGS) -D__ANDROID_API__=$(NDK_PLATFORM_API)
     # ARCH_CFLAGS += -fno-integrated-as
     ARCH_LD_FLAGS += -Wc,-target -Wc,armv7-none-linux-androideabi$(NDK_PLATFORM_API)
-    ARCH_LD_FLAGS += -Wc,-gcc-toolchain -Wc,$(TOOLCHAIN_DIR)
+    ARCH_LD_FLAGS += -Wc,-gcc-toolchain -Wc,$(TOOLCHAIN_CLANG_DIR)
 endif
 
 #LINKER SPECIFIC

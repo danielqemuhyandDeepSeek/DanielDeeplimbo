@@ -1,0 +1,61 @@
+From: Daniel Deeplimbo-k x64
+Subject: [PATCH] add custom CPU models Dance deep R1-680 / R1-778G
+
+Register two custom x86 CPU models ("dance-r1-680" / "dance-r1-778g") that
+inherit the full "max" instruction-set coverage and only override the CPUID
+model-id, so a guest OS (e.g. Windows) shows the brand name in System
+Properties / Task Manager.
+
+Apply after qemu-5.1.0.patch:
+  tar -xJf qemu-5.1.0.tar.xz && mv qemu-5.1.0 qemu
+  cd qemu && patch -p1 < ../patches/qemu-5.1.0.patch
+  patch -p1 < ../patches/qemu-5.1.0-dance-cpu.patch
+
+--- a/target/i386/cpu.c
++++ b/target/i386/cpu.c
+@@ -4336,6 +4336,36 @@
+     .class_init = max_x86_cpu_class_init,
+ };
+ 
++/*
++ * Daniel Deeplimbo-k x64 custom CPU models.
++ * They inherit the full "max" instruction-set coverage (the widest set TCG can
++ * emulate) and only override the CPUID model-id so a guest OS such as Windows
++ * shows our brand name in System Properties / Task Manager.
++ */
++static void dance_r1_680_cpu_initfn(Object *obj)
++{
++    object_property_set_str(obj, "model-id",
++                            "Dance deep R1-680 @ 1.20GHz", &error_abort);
++}
++
++static void dance_r1_778g_cpu_initfn(Object *obj)
++{
++    object_property_set_str(obj, "model-id",
++                            "Dance deep R1-778G @ 1.20GHz", &error_abort);
++}
++
++static const TypeInfo dance_r1_680_cpu_type_info = {
++    .name = X86_CPU_TYPE_NAME("dance-r1-680"),
++    .parent = X86_CPU_TYPE_NAME("max"),
++    .instance_init = dance_r1_680_cpu_initfn,
++};
++
++static const TypeInfo dance_r1_778g_cpu_type_info = {
++    .name = X86_CPU_TYPE_NAME("dance-r1-778g"),
++    .parent = X86_CPU_TYPE_NAME("max"),
++    .instance_init = dance_r1_778g_cpu_initfn,
++};
++
+ #if defined(CONFIG_KVM) || defined(CONFIG_HVF)
+ static void host_x86_cpu_class_init(ObjectClass *oc, void *data)
+ {
+@@ -7377,6 +7407,8 @@
+         x86_register_cpudef_types(&builtin_x86_defs[i]);
+     }
+     type_register_static(&max_x86_cpu_type_info);
++    type_register_static(&dance_r1_680_cpu_type_info);
++    type_register_static(&dance_r1_778g_cpu_type_info);
+     type_register_static(&x86_base_cpu_type_info);
+ #if defined(CONFIG_KVM) || defined(CONFIG_HVF)
+     type_register_static(&host_x86_cpu_type_info);
