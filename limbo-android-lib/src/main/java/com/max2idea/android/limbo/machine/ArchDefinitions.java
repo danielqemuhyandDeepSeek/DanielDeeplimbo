@@ -43,16 +43,23 @@ public class ArchDefinitions {
     // GPU sub-options (only relevant when VGA_DANCE_DFS1 is selected)
     public static final String GPU_DANCE_GUITAR1 = "Dance Guitar1";
     public static final String GPU_DANCE_GUITAR1_K = "Dance Guitar1-K";
+    // Sound card / network card groups (Daniel Deeplimbo-k x64)
+    public static final String SOUND_DANCE_DSE1 = "Dance deep dse1";
+    public static final String NIC_DANCE_DSI1 = "Dance deep dsi1";
 
     public static ArrayList<String> getSoundcards(Context context) {
         ArrayList<String> commonSoundcards = new ArrayList<>();
         commonSoundcards.addAll(Arrays.asList(Installer.getAttrs(context, R.raw.common_soundcards)));
+        // Custom sound card (Daniel Deeplimbo-k x64)
+        commonSoundcards.add(SOUND_DANCE_DSE1);
         return commonSoundcards;
     }
 
     public static ArrayList<String> getNetworkDevices(Context context) {
         ArrayList<String> commonNetworkCards = new ArrayList<>();
         commonNetworkCards.addAll(Arrays.asList(Installer.getAttrs(context, R.raw.common_nic_cards)));
+        // Custom network card (Daniel Deeplimbo-k x64)
+        commonNetworkCards.add(NIC_DANCE_DSI1);
 
         ArrayList<String> networkCards = new ArrayList<>();
         switch (LimboApplication.arch) {

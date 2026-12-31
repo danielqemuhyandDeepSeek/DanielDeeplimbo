@@ -130,8 +130,20 @@ class VMExecutor extends MachineExecutor {
     private String getSoundCard() {
         if (Config.enableSDLSound && getMachine().getSoundCard() != null
                 && !getMachine().getSoundCard().toLowerCase().equals("none"))
-            return getMachine().getSoundCard();
+            return resolveSoundCard(getMachine().getSoundCard());
         return null;
+    }
+
+    /**
+     * Maps the custom sound card brand (Daniel Deeplimbo-k x64) to a real QEMU
+     * -soundhw device. "Dance deep dse1" is backed by Intel HD Audio (hda), which
+     * Windows Vista/7/10/11 recognises out of the box as "High Definition Audio".
+     */
+    private String resolveSoundCard(String soundCard) {
+        if (ArchDefinitions.SOUND_DANCE_DSE1.equals(soundCard)) {
+            return "hda";
+        }
+        return soundCard;
     }
 
 private String getQemuLibrary() {
@@ -484,11 +496,23 @@ private String getQemuLibrary() {
         if (getMachine().getNetwork() == null || (getMachine().getNetwork().equals("None") && getMachine().getNetwork().equals("无"))) {
             return null;
         } else if (getMachine().getNetwork().equals("User")) {
-            return getMachine().getNetworkCard();
+            return resolveNicCard(getMachine().getNetworkCard());
         } else if (getMachine().getNetwork().equals("TAP")) {
-            return getMachine().getNetworkCard();
+            return resolveNicCard(getMachine().getNetworkCard());
         }
         return null;
+    }
+
+    /**
+     * Maps the custom network card brand (Daniel Deeplimbo-k x64) to a real QEMU
+     * -net nic,model= device. "Dance deep dsi1" is backed by the Realtek RTL8139
+     * (rtl8139), matching the "dsi r1" driver we ship for the Windows guest.
+     */
+    private String resolveNicCard(String nicCard) {
+        if (ArchDefinitions.NIC_DANCE_DSI1.equals(nicCard)) {
+            return "rtl8139";
+        }
+        return nicCard;
     }
 
     private String getNetCfg() {
