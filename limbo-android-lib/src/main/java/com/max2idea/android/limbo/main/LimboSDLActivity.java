@@ -480,6 +480,10 @@ public class LimboSDLActivity extends SDLActivity
     protected void onCreate(Bundle savedInstanceState) {
         setupScreen();
         saveAudioState();
+        // 修复：华为悬浮窗/锁屏后进程被杀、系统直接恢复本 Activity（跳过主界面）时，
+        // native 库（libSDL2.so 等）尚未加载，super.onCreate 里的 SDL.setupJNI()
+        // 会因找不到 nativeSetupJNI 抛 UnsatisfiedLinkError 崩溃。这里先补加载。
+        LimboActivity.ensureSDLLibsLoaded();
         super.onCreate(savedInstanceState);
         mSingleton = this;
         restoreAudioState();

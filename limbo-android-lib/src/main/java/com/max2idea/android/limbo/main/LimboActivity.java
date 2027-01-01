@@ -117,6 +117,7 @@ public class LimboActivity extends AppCompatActivity
     private static final Hashtable<FileType, DiskInfo> diskMapping = new Hashtable<>();
 
     private static boolean libLoaded;
+    private static volatile boolean sdlLibsLoaded;
     public View parent;
     private boolean machineLoaded;
     private FileType browseFileType = null;
@@ -1224,26 +1225,8 @@ public class LimboActivity extends AppCompatActivity
     public void setupNativeLibs() {
         if (libLoaded)
             return;
-        //Compatibility lib
-        System.loadLibrary("compat-limbo");
 
-        //Glib deps
-        System.loadLibrary("compat-musl");
-
-        //Glib
-        System.loadLibrary("glib-2.0");
-
-        //Pixman for qemu
-        System.loadLibrary("pixman-1");
-
-        // SDL library
-        if (Config.enable_SDL) {
-            if (Build.VERSION.SDK_INT >= 26)
-                System.loadLibrary("compat-SDL2-addons");
-            System.loadLibrary("SDL2");
-        }
-
-        System.loadLibrary("compat-SDL2-ext");
+        ensureSDLLibsLoaded();
 
         //Limbo needed for vmexecutor
         System.loadLibrary("limbo");
@@ -1252,6 +1235,44 @@ public class LimboActivity extends AppCompatActivity
         loadQEMULib();
 
         libLoaded = true;
+    }
+
+    // 确保 SDL 相关 native 库已加载（进程级、幂等、线程安全）。
+    // 作用：华为悬浮窗/锁屏导致进程被系统杀掉后，重新打开时系统会直接恢复
+    // 栈顶的 LimboSDLActivity（跳过主界面 LimboActivity），此时 native 库尚未加载，
+    // SDL.setupJNI() 找不到 nativeSetupJNI 会抛 UnsatisfiedLinkError 直接崩溃。
+    // 这里抽成 static 方法，让 LimboSDLActivity.onCreate 也能安全地补加载。
+    public static synchronized void ensureSDLLibsLoaded() {
+        if (sdlLibsLoaded)
+            return;
+        try {
+            //Compatibility lib
+            System.loadLibrary("compat-limbo");
+
+            //Glib deps
+            System.loadLibrary("compat-musl");
+
+            //Glib
+            System.loadLibrary("glib-2.0");
+
+            //Pixman
+            System.loadLibrary("pixman-1");
+
+            // SDL library
+            if (Config.enable_SDL) {
+                if (Build.VERSION.SDK_INT >= 26)
+                    System.loadLibrary("compat-SDL2-addons");
+                System.loadLibrary("SDL2");
+            }
+
+            System.loadLibrary("compat-SDL2-ext");
+
+            sdlLibsLoaded = true;
+        } catch (UnsatisfiedLinkError e) {
+            Log.e(TAG, "Failed to load SDL libs: " + e.getMessage());
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to load SDL libs: " + e.getMessage());
+        }
     }
 
     protected void loadQEMULib() {
