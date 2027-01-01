@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:versionCode="60002"
-    android:versionName="6.0.2-arm">
+    android:versionName="1.0.10">
 
     <application
         tools:replace="android:label"
