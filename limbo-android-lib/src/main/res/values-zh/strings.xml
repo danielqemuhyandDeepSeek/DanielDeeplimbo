@@ -98,7 +98,7 @@
     <string name="use_keymapper">使用按键映射器</string>
     <string name="add_special_keys">添加特殊按键/按钮</string>
     <string name="remove_key_mapper">移除按键映射器</string>
-    <string name="welcomeText">欢迎使用！\n作者：Daniel爱玩蛋仔（开学停更）和 DeepSeek V4 Pro\n这个版本优化了CPU，增加GPU选项，GPU需要官网下载驱动\n如有任何问题可私信。</string>
+    <string name="welcomeText">欢迎使用！\n作者：Daniel爱玩蛋仔（开学停更）和 DeepSeek V4 Pro\n这个版本优化了CPU，增加GPU选项，GPU需要官网下载驱动\n当你的手机睡眠时不会关闭或报错\n如有任何问题可私信。</string>
     <string name="checkForUpdates">启动时检查更新</string>
     <string name="sdcardNotMounted">错误：SD卡尚未挂载</string>
     <string name="fixesMouseParen">（经过修复的鼠标）</string>

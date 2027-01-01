@@ -41,6 +41,7 @@
 - Full 64-bit support for both CPU and GPU
 - Custom-designed app icon
 - Clean, simplified user interface
+- Keeps running when your phone sleeps (screen off) — no forced close or errors
 
 ## Download
 
