@@ -117,7 +117,7 @@
     <string name="use_keymapper">Use Key Mapper</string>
     <string name="add_special_keys">Add Special Keys/Buttons</string>
     <string name="remove_key_mapper">Remove Key Mapper</string>
-    <string name="welcomeText">欢迎使用！\n作者：Daniel爱玩蛋仔（开学停更）和 DeepSeek V4 Pro\n这个版本优化了CPU，增加GPU选项，GPU需要官网下载驱动\n当你的手机睡眠时不会关闭或报错\n如有任何问题可私信。</string>
+    <string name="welcomeText">欢迎使用！\n作者：Daniel爱玩蛋仔（开学停更）和 DeepSeek V4 Pro\n这个版本优化了CPU，增加GPU选项，GPU需要官网下载驱动\n当你的手机睡眠时不会关闭或报错\n悬浮窗运行时打开相机拍照也不会崩溃\n如有任何问题可私信。</string>
     <string name="checkForUpdates">Check for Updates on Startup</string>
     <string name="sdcardNotMounted">Error: SD card is not mounted</string>
     <string name="fixesMouseParen">(Fixes Mouse)</string>
