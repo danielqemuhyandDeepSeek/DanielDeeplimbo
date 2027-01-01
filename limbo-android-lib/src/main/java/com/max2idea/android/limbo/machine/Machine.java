@@ -37,7 +37,9 @@ public class Machine extends Observable {
     private String arch;
     private String machineType;
     private String cpu = "Default";
-    private int cpuNum = 1;
+    // Default to 4 vCPUs (Daniel Deeplimbo-k x64). SMP runs on a single TCG thread
+    // (MTTCG stays off), so this is safe but does not speed up emulation on its own.
+    private int cpuNum = 4;
     private int memory = 1024;
     // MTTCG (multi-threaded TCG) defaults OFF: on ARM hosts it triggers the
     // "Guest expects a stronger memory ordering than the host provides" warning and
