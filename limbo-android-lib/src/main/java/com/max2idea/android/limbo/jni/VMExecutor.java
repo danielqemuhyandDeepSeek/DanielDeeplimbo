@@ -414,7 +414,15 @@ private String getQemuLibrary() {
         } else {
             paramsList.add("-accel");
             String tcgParams = "tcg";
-            if (getMachine().getEnableMTTCG() != 0) {
+            // MTTCG does not work correctly for x86/x86_64 guests yet (see the note in
+            // addCpuBoardOptions). On ARM hosts it raises the "Guest expects a stronger
+            // memory ordering than the host provides" warning and corrupts guest memory,
+            // which surfaces as random crashes and filesystem damage. Force single-threaded
+            // TCG for x86/x86_64 targets regardless of the UI checkbox; ARM guests keep the
+            // MTTCG option.
+            boolean x86Target = (LimboApplication.arch == Config.Arch.x86
+                    || LimboApplication.arch == Config.Arch.x86_64);
+            if (getMachine().getEnableMTTCG() != 0 && !x86Target) {
                 tcgParams += ",thread=multi,tb-size=4096";
             } else {
                 tcgParams += ",thread=single,tb-size=4096";
@@ -738,12 +746,20 @@ private String getQemuLibrary() {
      * Returns ",cache=<value>" only when the user picked a real QEMU cache mode.
      * A whitelist avoids leaking the UI default label ("default"/"Default"/"默认")
      * into the QEMU command line as an invalid cache option.
+     *
+     * The UI default ("default") used to fall through to QEMU's writeback cache.
+     * Writeback keeps guest writes in host RAM and flushes them lazily: if the VM
+     * process dies mid-write (camera grabbing the mic, Bluetooth route change, system
+     * OOM, user force-close), the guest NTFS filesystem is left half-written and
+     * CHKDSK loops forever on the next boot. We now default to writethrough, which
+     * forces every write into the image file before QEMU acknowledges it, so a crash
+     * can no longer corrupt the system disk (at the cost of a small I/O slowdown).
      */
     private String getDiskCacheParam() {
         String cache = LimboSettingsManager.getDiskCache(LimboApplication.getInstance());
         if (cache != null && CACHE_MODES.contains(cache))
             return ",cache=" + cache;
-        return null;
+        return ",cache=writethrough";
     }
 
     private boolean usesVirtioDrive() {

@@ -39,7 +39,11 @@ public class Machine extends Observable {
     private String cpu = "Default";
     private int cpuNum = 1;
     private int memory = 1024;
-    private int enableMTTCG = 1;
+    // MTTCG (multi-threaded TCG) defaults OFF: on ARM hosts it triggers the
+    // "Guest expects a stronger memory ordering than the host provides" warning and
+    // produces hard-to-debug memory-ordering corruption in x86 guests. Single-threaded
+    // TCG is the safe default; multi-core SMP is only reliable under KVM anyway.
+    private int enableMTTCG = 0;
     private int enableKVM;
     private int disableACPI = 0;
     private int disableHPET = 0;
