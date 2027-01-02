@@ -43,15 +43,13 @@ else
 	SDL = --disable-sdl
 endif
 
-# Set SDL Software rendering (issue with pause/resume)
-# We use software rendering: hardware (EGL/OpenGL) rendering breaks after
-# lock-screen / pause / resume because SDL 2.0.8 fails to restore its EGL
-# context when the surface is recreated, leaving a black screen and spamming
-# "EGL_BAD_DISPLAY" / "Unable to match the desired swap behavior" in logcat.
-SDL_RENDERING = -D__LIMBO_SDL_FORCE_SOFTWARE_RENDERING__
-
-# Or SDL Hardware Acceleration (faster though needs whole screen redraw)
-#SDL_RENDERING = -D__LIMBO_SDL_FORCE_HARDWARE_RENDERING__ 
+# SDL rendering: use Hardware Acceleration (EGL/OpenGL). The black screen after
+# lock-screen / pause / resume is fixed at the source by rebuilding the
+# window/renderer/texture on SDL_RENDER_DEVICE_RESET (see ui/sdl2.c), so we no
+# longer need software rendering, which still goes through EGL on Android and
+# only makes startup slow/black.
+#SDL_RENDERING = -D__LIMBO_SDL_FORCE_SOFTWARE_RENDERING__
+SDL_RENDERING = -D__LIMBO_SDL_FORCE_HARDWARE_RENDERING__ 
 
 
 #ENABLE SOUND VIA SDL 
