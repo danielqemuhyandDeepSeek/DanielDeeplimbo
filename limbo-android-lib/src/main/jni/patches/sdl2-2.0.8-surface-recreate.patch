@@ -1,0 +1,43 @@
+From: Daniel Deeplimbo-k x64
+Subject: [PATCH] SDL2 Android: notify app of surface recreation (fix black screen)
+
+On Android the surface is destroyed/recreated when the device locks, the
+camera opens, or the app is backgrounded (floating-window mode does NOT
+trigger nativePause/nativeResume, so SDL's existing EGL context
+backup/restore never runs there).
+
+onNativeSurfaceChanged() rebuilds the EGL surface but the renderer's GL
+textures and the app's SDL_Renderer still reference the old destroyed
+surface, leaving a permanent black screen. Push SDL_RENDER_DEVICE_RESET so
+the app (QEMU ui/sdl2.c) can recreate its window / renderer / texture.
+
+Apply after extracting SDL2-2.0.8:
+  cd SDL2 && patch -p1 < ../patches/sdl2-2.0.8-surface-recreate.patch
+
+--- a/src/core/android/SDL_android.c
++++ b/src/core/android/SDL_android.c
+@@ -601,12 +601,23 @@
+     /* If the surface has been previously destroyed by onNativeSurfaceDestroyed, recreate it here */
+     if (data->egl_surface == EGL_NO_SURFACE) {
+         if(data->native_window) {
+             ANativeWindow_release(data->native_window);
+         }
+         data->native_window = Android_JNI_GetNativeWindow();
+         data->egl_surface = SDL_EGL_CreateSurface(_this, (NativeWindowType) data->native_window);
+     }
+ 
++    /* LIMBO: the Android surface was just recreated (lock screen / camera /
++     * background). The EGL surface above is brand new, but the renderer's GL
++     * textures and the app's SDL_Renderer still reference the old destroyed
++     * surface, which leaves a permanent black screen. Notify the app so it can
++     * recreate its window / renderer / texture. */
++    {
++        SDL_Event event;
++        SDL_zero(event);
++        event.type = SDL_RENDER_DEVICE_RESET;
++        SDL_PushEvent(&event);
++    }
++
+     /* GL Context handling is done in the event loop because this function is run from the Java thread */
+ 
+ }
