@@ -557,8 +557,10 @@ private String getQemuLibrary() {
                 paramsList.add("vmware-svga" + ",vgamem_mb=" + getMachine().getVideoMemory());
             }
             else if (getMachine().getVga().equals("cirrus")) {
+                // cirrus 显卡显存固定为 4MB（真实硬件即如此，QEMU 仅接受 4/8/16MB）。
+                // 传入 vgamem_mb 大值（如 512）会触发 "Invalid cirrus_vga ram size" 导致启动失败。
                 paramsList.add("-device");
-                paramsList.add("cirrus-vga" + ",vgamem_mb=" + getMachine().getVideoMemory());
+                paramsList.add("cirrus-vga");
             }
             else if (getMachine().getVga().equals("virtio")) {
                 paramsList.add("-device");
