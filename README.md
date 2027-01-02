@@ -6,7 +6,7 @@
 
 **A QEMU-based Android x86/x64 emulator built on Limbo Emulator Plus**
 
-![Version](https://img.shields.io/badge/version-1.0.13-blue)
+![Version](https://img.shields.io/badge/version-1.0.14-blue)
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84)
 ![Architecture](https://img.shields.io/badge/architecture-x86%2Fx64-orange)
 [![License](https://img.shields.io/badge/license-GPL--2.0-green)](LICENSE)
