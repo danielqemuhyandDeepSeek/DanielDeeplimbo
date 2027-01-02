@@ -6,7 +6,7 @@
 
 **A QEMU-based Android x86/x64 emulator built on Limbo Emulator Plus**
 
-![Version](https://img.shields.io/badge/version-1.0.14-blue)
+![Version](https://img.shields.io/badge/version-1.0.15-blue)
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84)
 ![Architecture](https://img.shields.io/badge/architecture-x86%2Fx64-orange)
 [![License](https://img.shields.io/badge/license-GPL--2.0-green)](LICENSE)
@@ -26,7 +26,7 @@
 | CPU | Description |
 | :--- | :--- |
 | **Dance deep R1-680** | Heavily optimized instruction set, 64-bit |
-| **Dance deep R1-778G** | Boosted frequency (1.2 GHz), major instruction-set upgrade, 64-bit |
+| **Dance deep R1-778G** | Boosted frequency (1.0 GHz), major instruction-set upgrade, 64-bit |
 
 ### Dance deep GPU series
 

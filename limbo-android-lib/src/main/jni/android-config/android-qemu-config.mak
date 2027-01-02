@@ -44,10 +44,14 @@ else
 endif
 
 # Set SDL Software rendering (issue with pause/resume)
-#SDL_RENDERING = -D__LIMBO_SDL_FORCE_SOFTWARE_RENDERING__
+# We use software rendering: hardware (EGL/OpenGL) rendering breaks after
+# lock-screen / pause / resume because SDL 2.0.8 fails to restore its EGL
+# context when the surface is recreated, leaving a black screen and spamming
+# "EGL_BAD_DISPLAY" / "Unable to match the desired swap behavior" in logcat.
+SDL_RENDERING = -D__LIMBO_SDL_FORCE_SOFTWARE_RENDERING__
 
 # Or SDL Hardware Acceleration (faster though needs whole screen redraw)
-SDL_RENDERING = -D__LIMBO_SDL_FORCE_HARDWARE_RENDERING__ 
+#SDL_RENDERING = -D__LIMBO_SDL_FORCE_HARDWARE_RENDERING__ 
 
 
 #ENABLE SOUND VIA SDL 

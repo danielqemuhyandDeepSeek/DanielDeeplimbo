@@ -87,6 +87,8 @@ public class LimboSDLActivity extends SDLActivity
     public static boolean isResizing = false;
     public static boolean pendingPause;
     public static boolean pendingStop;
+    // 切后台（打开相机/锁屏/切到其他 App）时自动挂起，切回 onResume 自动恢复
+    public static boolean autoSuspended;
     private static boolean machineRunning;
 
     public static MouseMode mouseMode = MouseMode.Trackpad;
@@ -574,9 +576,14 @@ public class LimboSDLActivity extends SDLActivity
     }
 
     protected void onPause() {
-        if (MachineController.getInstance().isRunning())
+        // 切走（打开相机、切到其他 App、锁屏等）时自动挂起虚拟机，
+        // 避免相机抢占麦克风等场景把虚拟机搞崩溃；切回来 onResume 会自动恢复。
+        if (MachineController.getInstance().isRunning() && !autoSuspended) {
+            autoSuspended = true;
+            notifyAction(MachineAction.SUSPEND_VM, null);
             notifyAction(MachineAction.UPDATE_NOTIFICATION,
                     getString(R.string.VMSuspended));
+        }
         super.onPause();
     }
 
@@ -632,6 +639,11 @@ public class LimboSDLActivity extends SDLActivity
     }
 
     protected void onResume() {
+        // 切回来自动恢复之前因切后台而挂起的虚拟机
+        if (autoSuspended) {
+            autoSuspended = false;
+            notifyAction(MachineAction.CONTINUE_VM, 0);
+        }
         if (MachineController.getInstance().isRunning())
             notifyAction(MachineAction.UPDATE_NOTIFICATION,
                     getString(R.string.VMRunning));

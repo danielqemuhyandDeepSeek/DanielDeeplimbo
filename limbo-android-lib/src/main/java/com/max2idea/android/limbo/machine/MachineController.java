@@ -94,6 +94,15 @@ public class MachineController {
         }).start();
     }
 
+    void suspendVM() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                machineExecutor.suspendVM();
+            }
+        }).start();
+    }
+
     public void addOnStatusChangeListener(OnMachineStatusChangeListener listener) {
         onMachineStatusChangeListeners.add(listener);
     }

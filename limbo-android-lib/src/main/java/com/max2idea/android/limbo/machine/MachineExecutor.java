@@ -55,6 +55,8 @@ public abstract class MachineExecutor {
 
     public abstract void continueVM();
 
+    public abstract void suspendVM();
+
     public abstract MachineController.MachineStatus getSaveVMStatus();
 
     public abstract void enableAaudio(int value);

@@ -382,11 +382,11 @@ private String getQemuLibrary() {
      * Maps the custom CPU group names (Daniel Deeplimbo-k x64) to the custom QEMU cpu
      * models we registered in target/i386/cpu.c ("dance-r1-680" / "dance-r1-778g").
      * Both inherit the full "max" instruction set but expose our brand name as the
-     * CPUID model-id, so Windows shows "Dance deep R1-680 @ 1.20GHz" etc. We also strip
+     * CPUID model-id, so Windows shows "Dance deep R1-680 @ 1.00GHz" etc. We also strip
      * the heavy AVX-512 family: it is translated very slowly by TCG, is essentially
      * unused by everyday software, and is NOT required by Windows 11 (which needs
      * SSE4.2 / POPCNT / CMPXCHG16b / LAHF/SAHF / NX / PAE, all still present).
-     * QEMU's TCG does not emulate a real clock frequency, so the 1.2 GHz figure is a
+     * QEMU's TCG does not emulate a real clock frequency, so the 1.0 GHz figure is a
      * product label only.
      */
     private String resolveCpu(String cpu) {
@@ -1192,6 +1192,14 @@ private String getQemuLibrary() {
     @Override
     public void continueVM() {
         String command = QmpClient.getContinueVMCommand();
+        QmpClient.sendCommand(command);
+    }
+
+    @Override
+    public void suspendVM() {
+        // 轻量挂起：只暂停 vCPU，不保存状态（与 saveVM 的 stop+migrate 不同）。
+        // 用于切后台/打开相机等场景自动挂起，切回后 continueVM() 立即恢复。
+        String command = QmpClient.getStopVMCommand();
         QmpClient.sendCommand(command);
     }
 

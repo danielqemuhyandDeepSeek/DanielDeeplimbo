@@ -26,13 +26,13 @@ Apply after qemu-5.1.0.patch:
 +static void dance_r1_680_cpu_initfn(Object *obj)
 +{
 +    object_property_set_str(obj, "model-id",
-+                            "Dance deep R1-680 @ 1.20GHz", &error_abort);
++                            "Dance deep R1-680 @ 1.00GHz", &error_abort);
 +}
 +
 +static void dance_r1_778g_cpu_initfn(Object *obj)
 +{
 +    object_property_set_str(obj, "model-id",
-+                            "Dance deep R1-778G @ 1.20GHz", &error_abort);
++                            "Dance deep R1-778G @ 1.00GHz", &error_abort);
 +}
 +
 +static const TypeInfo dance_r1_680_cpu_type_info = {

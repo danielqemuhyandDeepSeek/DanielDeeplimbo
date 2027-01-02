@@ -321,6 +321,9 @@ public class Dispatcher implements ViewListener {
             case PAUSE_VM:
                 MachineController.getInstance().pausevm();
                 break;
+            case SUSPEND_VM:
+                MachineController.getInstance().suspendVM();
+                break;
             case CONTINUE_VM:
                 MachineController.getInstance().continueVM(convertInt(action, value));
                 break;
