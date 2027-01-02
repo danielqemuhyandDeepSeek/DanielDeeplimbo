@@ -179,7 +179,9 @@ public class Config {
     public static boolean enableToggleKeyboard = false;
 
     //override this at the app level it dependes on the host arch
-    public static boolean enableMTTCG = false;
+    // MTTCG is off by default (stability) but the checkbox is re-enabled so the
+    // user can opt into multi-threaded TCG for speed. See VMExecutor#getTcgParams.
+    public static boolean enableMTTCG = true;
 
     public static LinkedHashMap<String, LinksManager.LinkInfo> osImages = new LinkedHashMap<>();
     public static LinkedHashMap<String, LinksManager2.LinkInfo> downloadLinks = new LinkedHashMap<>();

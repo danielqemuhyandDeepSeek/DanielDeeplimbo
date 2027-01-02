@@ -414,15 +414,13 @@ private String getQemuLibrary() {
         } else {
             paramsList.add("-accel");
             String tcgParams = "tcg";
-            // MTTCG does not work correctly for x86/x86_64 guests yet (see the note in
-            // addCpuBoardOptions). On ARM hosts it raises the "Guest expects a stronger
-            // memory ordering than the host provides" warning and corrupts guest memory,
-            // which surfaces as random crashes and filesystem damage. Force single-threaded
-            // TCG for x86/x86_64 targets regardless of the UI checkbox; ARM guests keep the
-            // MTTCG option.
-            boolean x86Target = (LimboApplication.arch == Config.Arch.x86
-                    || LimboApplication.arch == Config.Arch.x86_64);
-            if (getMachine().getEnableMTTCG() != 0 && !x86Target) {
+            // MTTCG (thread=multi) is off by default for stability: multi-threaded TCG
+            // may raise the "stronger memory ordering" warning and corrupt guest memory
+            // on x86 guests running on ARM hosts. The user can explicitly enable it in
+            // the settings to trade stability for speed (this restores the pre-v1.0.11
+            // multi-core performance). The writethrough disk cache still protects the
+            // guest filesystem from corruption.
+            if (getMachine().getEnableMTTCG() != 0) {
                 tcgParams += ",thread=multi,tb-size=4096";
             } else {
                 tcgParams += ",thread=single,tb-size=4096";
